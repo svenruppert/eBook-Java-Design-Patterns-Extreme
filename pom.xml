@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.svenruppert.book.designpatterns</groupId>
+    <artifactId>java-design-patterns-extreme</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>Java Design Patterns Extreme</name>
+    <description>Source code accompanying the book "Java Design Patterns Extreme" (Java 26, JDK built-ins only).</description>
+    <inceptionYear>2026</inceptionYear>
+
+    <organization>
+        <name>Sven Ruppert</name>
+        <url>https://svenruppert.com</url>
+    </organization>
+
+    <developers>
+        <developer>
+            <id>svenruppert</id>
+            <name>Sven Ruppert</name>
+            <email>sven.ruppert@gmail.com</email>
+            <url>https://svenruppert.com</url>
+        </developer>
+    </developers>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <java.release>26</java.release>
+        <maven.compiler.release>${java.release}</maven.compiler.release>
+
+        <junit.version>6.0.3</junit.version>
+
+        <maven.compiler.plugin.version>3.13.0</maven.compiler.plugin.version>
+        <maven.surefire.plugin.version>3.5.2</maven.surefire.plugin.version>
+        <maven.failsafe.plugin.version>3.5.2</maven.failsafe.plugin.version>
+        <maven.enforcer.plugin.version>3.5.0</maven.enforcer.plugin.version>
+        <maven.wrapper.plugin.version>3.3.2</maven.wrapper.plugin.version>
+    </properties>
+
+    <modules>
+        <module>core</module>
+        <module>part-01-foundations</module>
+        <module>part-02a-gof-creational</module>
+        <module>part-02b-gof-structural</module>
+        <module>part-02c-gof-behavioural</module>
+        <module>part-03-java-idioms-modern</module>
+        <module>part-04-concurrency</module>
+        <module>part-04-reactive</module>
+        <module>part-05-architecture</module>
+        <module>part-06-distributed</module>
+        <module>part-07-security</module>
+        <module>part-08-ui-web-api</module>
+        <module>part-09a-exotic-knowledge</module>
+        <module>part-09b-exotic-languages</module>
+        <module>part-09c-exotic-type-level</module>
+        <module>part-09d-exotic-functional</module>
+        <module>part-09e-exotic-game-sim</module>
+        <module>part-09f-exotic-ai-rag</module>
+        <module>part-10-case-url-shortener</module>
+        <module>part-10-case-rag</module>
+        <module>part-11-antipatterns</module>
+        <module>part-12-catalogue</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${maven.compiler.plugin.version}</version>
+                    <configuration>
+                        <release>${java.release}</release>
+                        <enablePreview>true</enablePreview>
+                        <compilerArgs>
+                            <arg>-Xlint:all</arg>
+                            <arg>-Xlint:-preview</arg>
+                        </compilerArgs>
+                        <showWarnings>true</showWarnings>
+                        <parameters>true</parameters>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven.surefire.plugin.version}</version>
+                    <configuration>
+                        <argLine>--enable-preview</argLine>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>${maven.failsafe.plugin.version}</version>
+                    <configuration>
+                        <argLine>--enable-preview</argLine>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-enforcer-plugin</artifactId>
+                    <version>${maven.enforcer.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-wrapper-plugin</artifactId>
+                    <version>${maven.wrapper.plugin.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>enforce-versions</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireMavenVersion>
+                                    <version>[4.0.0-rc-5,)</version>
+                                </requireMavenVersion>
+                                <requireJavaVersion>
+                                    <version>[26,)</version>
+                                </requireJavaVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
